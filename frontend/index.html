@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>DevOps App Demo</title>
+</head>
+
+<body>
+    <h1>Tham gia hệ thống</h1>
+    <form id="userForm">
+        <input type="text" id="name" placeholder="Nhập tên" required />
+        <input type="text" id="role" placeholder="Nhập chức vụ" required />
+        <button type="submit">Gửi Dữ Liệu (POST)</button>
+    </form>
+
+    <h2>Danh sách người dùng từ Database (GET)</h2>
+    <ul id="userList"></ul>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api/users';
+
+        // Function GET data
+        async function fetchUsers() {
+            const res = await fetch(API_URL);
+            const data = await res.json();
+            const list = document.getElementById('userList');
+            list.innerHTML = '';
+            data.forEach(user => {
+                const li = document.createElement('li');
+                li.textContent = `${user.name} - Vai trò: ${user.role}`;
+                list.appendChild(li);
+            });
+        }
+
+        // Function POST (Submit form)
+        document.getElementById('userForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const role = document.getElementById('role').value;
+            await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, role })
+            });
+            fetchUsers(); 
+        });
+
+        
+        fetchUsers();
+    </script>
+</body>
+
+</html>
