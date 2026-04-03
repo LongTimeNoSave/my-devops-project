@@ -5,7 +5,7 @@ services:
     image: mongo:latest
     container_name: dtb_devops
     ports:
-      - "27017:27017" # Ánh xạ port để xem DB ở máy tính cá nhân
+      - "27017:27017" 
     volumes:
       - db_data:/data/db
 
