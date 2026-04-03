@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  db:
+    image: mongo:latest
+    container_name: dtb_devops
+    ports:
+      - "27017:27017" # Ánh xạ port để xem DB ở máy tính cá nhân
+    volumes:
+      - db_data:/data/db
+
+  backend:
+    build: ./backend
+    container_name: be_devops
+    ports:
+      - "3000:3000"
+    environment:
+    
+      - PORT=3000
+      - DB_URL=mongodb://db:27017/devops_db
+      - APP_NAME=StudentApp
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    container_name: fe_devops
+    ports:
+      - "8080:80" 
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
